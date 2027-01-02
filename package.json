@@ -58,6 +58,9 @@
         "markdown-toc": "^1.2.0",
         "rollup": "^3.25.1"
     },
+    "overrides": {
+        "toml": "^5.0.1"
+    },
     "eslintConfig": {
         "env": {
             "es6": true,
