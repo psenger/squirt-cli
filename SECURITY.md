@@ -10,9 +10,7 @@ not maintain backport branches.
 | `1.0.x` | Yes |
 | `< 1.0.0` | No |
 
-Note: `.nvmrc` currently pins Node.js `v16`, which is end-of-life. Running on a
-currently supported Node.js LTS release is recommended until the repository
-runtime target is updated.
+`.nvmrc` pins Node.js `22` (LTS) and `package.json` requires `"node": ">=22"`.
 
 ## Reporting a vulnerability
 
