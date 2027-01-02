@@ -61,7 +61,7 @@ Live GitHub repository settings for `psenger/squirt-cli` (verified via `gh`):
 | Setting | Value |
 | --- | --- |
 | Default branch | `main` |
-| Delete branch on merge | `false` (delete manually after merge if desired) |
+| Delete branch on merge | `true` |
 | Branch protection: required approving reviews | `1` |
 | Branch protection: require code owner reviews | `true` (`@psenger`) |
 | Branch protection: require last push approval | `true` |
