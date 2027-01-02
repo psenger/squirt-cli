@@ -3,7 +3,7 @@
 /.README.md
 /.editorconfig
 /.github/build-readme.js
-/.github/squirt-image.afphoto
+/docs/assets/squirt-image.afphoto
 /.gitignore
 /.idea
 /.nvmrc

@@ -1,19 +1,18 @@
+## Install
 
-## Install ⚙️
+Global install (recommended for CLI use):
 
-NPM
+```bash
+npm install -g @psenger/squirt-cli
+```
+
+Local install:
 
 ```bash
 npm install @psenger/squirt-cli --save
 ```
 
-or as a global library
-
-```bash
-npm install @psenger/squirt-cli --g
-```
-
-or Yarn
+Or with Yarn:
 
 ```bash
 yarn add @psenger/squirt-cli
