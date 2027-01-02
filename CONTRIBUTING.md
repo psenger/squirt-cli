@@ -87,7 +87,7 @@ Commit conventions:
 
 Prerequisites:
 
-- Node.js (`.nvmrc` currently pins `v16`; upgrade work is tracked separately)
+- Node.js 22+ (`.nvmrc` pins `22`; `package.json` declares `"engines": { "node": ">=22" }`)
 - npm (bundled with Node.js)
 
 Setup and local build:
@@ -103,6 +103,7 @@ Available npm scripts in `package.json`:
 
 | Script | What it does |
 | --- | --- |
+| `npm test` | Runs unit tests under `test/` using Node's built-in `node:test` runner |
 | `npm run build` | Cleans `dist/`, builds client/server (normal and compressed), and runs `npm run docs:readme` |
 | `npm run build:client` | Bundles `src/client.js` to `dist/squirt-client.js` |
 | `npm run build:client-compressed` | Minified client bundle to `dist/squirt-client-compressed.js` |
@@ -168,20 +169,24 @@ Edit `.README.md` or the injected section files (`INSTALL.md`, `TUTORIAL.md`,
 
 Current state:
 
-- There is **no automated test suite** or `test` script in `package.json`.
-- There are **no GitHub Actions workflows** in `.github/workflows/`.
+- Unit tests live under `test/` and run with `node --test` (`npm test`), using
+  Node's built-in `node:test` and `node:assert/strict` modules (zero extra
+  dependencies).
+- GitHub Actions CI is configured in [`.github/workflows/ci.yml`](./.github/workflows/ci.yml)
+  to run `npm ci`, `npm test`, and `npm run build` on Node 22.
 - There is **no `examples/` directory**.
 
 Quality gates available today:
 
 - Doc-only changes: `npm run docs:readme` exits cleanly and all relative links
   resolve.
-- Code changes: `npm run build` exits cleanly and regenerates `dist/`.
+- Code changes: `npm test` and `npm run build` exit cleanly and regenerate `dist/`.
 - Manual smoke test if touching `src/server.js`, `src/client.js`, or `src/lib/`.
 
 Definition of Done checklist:
 
 - [ ] Changes are surgical and strictly scoped to the linked issue.
+- [ ] `npm test` passes (and CI checks in `.github/workflows/ci.yml` are green).
 - [ ] `npm run docs:readme` passes (and `README.md` is regenerated if
       `.README.md` or any injected doc changed).
 - [ ] `npm run build` passes if `src/` or build config changed.
