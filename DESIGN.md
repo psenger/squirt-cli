@@ -1,33 +1,35 @@
-
-## Design 🛠️
+## Design
 
 ```mermaid
 sequenceDiagram
-    walkDir ->>+ Client: get directory contents or recurse
-    walkDir ->>+ Client: isMatch / test GLOB
-    walkDir ->>+ Client: dryRun
-    walkDir ->>+ Client: Do permissions permit Read
-    Note over walkDir, Client: Build Encrypted Header
-    Client ->>+ Server-Controller: Get free worker
-    Server-Controller ->>+ Server-Controller: take the next free Worker, or return http 503
-    Server-Controller ->>+ Client: Location to a free worker http 302
-    Client ->>+ Server-Worker: Send header ( with IV per request ) via http.request Post
-    Client ->>+ Server-Worker: http.request Stream Body
-    Client ->>- walkDir: Next File / Directory
+    participant Client
+    participant Controller as Server Controller
+    participant Worker as Server Worker
+    Client ->> Client: walkDir, match GLOB, check dryRun & read perms
+    Client ->> Client: build encrypted meta header (with nonce & body IV)
+    Client ->> Controller: GET /
+    Controller ->> Controller: pick free worker or return HTTP 503
+    Controller ->> Client: HTTP 302 Location (worker URL)
+    Client ->> Worker: POST encrypted meta header + encrypted/gzipped body stream
+    Worker ->> Worker: gunzip, decrypt, write file, set perms & timestamps
+    Worker ->> Client: HTTP 200 {"message":"done"}
 ```
 
-## Encryption 🔑
+## Encryption
 
-You might wonder why this uses symmetric encryption instead of asymmetric encryption. The reason is to reduce the
-complexity of key exchange and eliminate the need for a certificate authority. The chosen encryption algorithm is
-AES-256-CBC, which requires an initialization vector (IV), a key, and a passphrase.
+`squirt-cli` uses symmetric encryption with a key derived via `crypto.scryptSync(passphrase, salt, 32)`
+to avoid certificate authorities and asymmetric key exchange.
 
-The header does not use an IV. Instead, it remains blank. However, upon request, a random-sized and valued nonce is
-injected at the beginning of each payload, effectively behaving like an IV. The IV attached to the cipher payload in
-the header is intended for the body. Now, you might be curious and ask, "Why would you do this?"
+Current implementation details (matching `src/lib/crypt.js`, `src/client.js`,
+and `src/server.js`):
 
-Let me explain. Since it is possible to perform a Man-in-the-Middle attack on a CBC mode without an IV, the nonce in
-the header serves as a deterrent. It changes with every request, and a new IV (intended for the body) is generated for
-each request and attached to the header payload. This approach accounts for the possibility of repeating content in the
-body. Furthermore, capturing and decrypting the header reduces the attack surface to just that one request. The
-subsequent request will have a different nonce and IV.
+- **Metadata header (`meta`)**: encrypted with `aes-256-ecb` and `iv = null`
+  (the default in `src/lib/crypt.js`). The client inserts a random 16-byte hex
+  key/value nonce object into the JSON payload.
+- **File body stream**: encrypted with `aes-256-cbc` using a 16-byte IV sent
+  inside the `meta` header, then compressed with `zlib.createGzip()` before
+  transmission. On receipt, the server pipes through `zlib.createGunzip()` and
+  `crypto.createDecipheriv(...)`.
+- **Current limitation**: `src/client.js` currently generates the body `iv` once
+  before the file loop and reuses it across all files in that client run. See
+  [SECURITY.md](./SECURITY.md) for the full list of security limitations.
