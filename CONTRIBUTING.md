@@ -103,7 +103,7 @@ Available npm scripts in `package.json`:
 
 | Script | What it does |
 | --- | --- |
-| `npm test` | Runs unit tests under `test/` using Node's built-in `node:test` runner |
+| `npm test` | Runs unit tests under `test/` with `node:test` and enforces a 90% line coverage gate (excluding `test/**`) |
 | `npm run build` | Cleans `dist/`, builds client/server (normal and compressed), and runs `npm run docs:readme` |
 | `npm run build:client` | Bundles `src/client.js` to `dist/squirt-client.js` |
 | `npm run build:client-compressed` | Minified client bundle to `dist/squirt-client-compressed.js` |
@@ -169,9 +169,9 @@ Edit `.README.md` or the injected section files (`INSTALL.md`, `TUTORIAL.md`,
 
 Current state:
 
-- Unit tests live under `test/` and run with `node --test` (`npm test`), using
-  Node's built-in `node:test` and `node:assert/strict` modules (zero extra
-  dependencies).
+- Unit tests live under `test/` and run with `npm test` using Node's built-in
+  `node:test` and `node:assert/strict` modules (zero extra dependencies), with
+  a minimum 90% line coverage gate enforced via `--test-coverage-lines=90`.
 - GitHub Actions CI is configured in [`.github/workflows/ci.yml`](./.github/workflows/ci.yml)
   to run `npm ci`, `npm test`, and `npm run build` on Node 22.
 - There is **no `examples/` directory**.

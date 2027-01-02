@@ -35,7 +35,7 @@
         "node": ">=22"
     },
     "scripts": {
-        "test": "node --test",
+        "test": "node --test --experimental-test-coverage --test-coverage-exclude=\"test/**\" --test-coverage-lines=90",
         "server": "node src/squirt-server.js",
         "client": "node src/squirt-client.js",
         "clean": "node -e \"const {existsSync, readdirSync, lstatSync, unlinkSync, rmdirSync} = require('fs'); const {join} = require('path'); function rmDir(dirPath, subDir) { if (existsSync(dirPath)) { readdirSync(dirPath).forEach( (file) => { const filePath = join(dirPath, file); if (lstatSync(filePath).isDirectory()) {rmDir(filePath, true);} else unlinkSync(filePath) }); if (subDir) { rmdirSync(dirPath); } } }; rmDir(join(__dirname, 'dist'));\"",
