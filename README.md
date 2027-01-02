@@ -5,7 +5,7 @@
 **Peer-to-peer encrypted file transfer using native Node.js Streams, Crypto, and HTTP with zero runtime dependencies.**
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](./LICENSE)
-[![npm version](https://img.shields.io/badge/version-1.0.2-green.svg)](./package.json)
+[![npm version](https://img.shields.io/badge/version-2.0.0-green.svg)](./package.json)
 
 [Install](#install) • [Usage](#usage---squirt-server) • [Design](#design) • [Security](./SECURITY.md) • [Contributing](#contributing)
 
@@ -247,7 +247,7 @@ Live GitHub repository settings for `psenger/squirt-cli` (verified via `gh`):
 | Setting | Value |
 | --- | --- |
 | Default branch | `main` |
-| Delete branch on merge | `false` (delete manually after merge if desired) |
+| Delete branch on merge | `true` |
 | Branch protection: required approving reviews | `1` |
 | Branch protection: require code owner reviews | `true` (`@psenger`) |
 | Branch protection: require last push approval | `true` |
