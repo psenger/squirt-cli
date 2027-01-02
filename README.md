@@ -344,7 +344,7 @@ Committed vs ignored artifacts (per [`.gitignore`](./.gitignore)):
 | `CONTRIBUTING.md` | Contributor guide for humans and agents (injected into `README.md`) |
 | `SECURITY.md` | Vulnerability reporting and known security limitations |
 | `CHANGELOG.md` | Change history placeholder |
-| `docs/assets/` | Project images (`squirt-image.png`, `squirt-image.afphoto`, `squirt-image-social.png`, `squirt-image-social.svg`) |
+| `docs/assets/` | Project images (`squirt-image.png`, `squirt-image.afphoto`, `squirt-image-social.png`) |
 
 Edit `.README.md` or the injected section files (`INSTALL.md`, `TUTORIAL.md`,
 `DESIGN.md`, `CONTRIBUTING.md`), then regenerate `README.md` with
